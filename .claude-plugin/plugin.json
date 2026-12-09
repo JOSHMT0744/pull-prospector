@@ -1,8 +1,19 @@
 {
   "name": "pull-prospector",
-  "version": "0.1.0",
-  "description": "Find customers who already have the project your product solves, score their PULL (Rob Snyder's framework) with cited evidence, and draft outreach that tests demand instead of pushing it.",
-  "author": { "name": "JOSHMT0744" },
+  "version": "0.2.0",
+  "description": "Find people who already have the project your product serves, score their PULL (Rob Snyder's framework) with cited evidence, write short outreach that earns a call, and learn which hypotheses hold.",
+  "author": {
+    "name": "JOSHMT0744"
+  },
   "license": "MIT",
-  "keywords": ["sales", "prospecting", "icp", "outreach", "pull-framework", "customer-discovery"]
+  "keywords": [
+    "sales",
+    "prospecting",
+    "icp",
+    "outreach",
+    "pull-framework",
+    "customer-discovery"
+  ],
+  "homepage": "https://github.com/JOSHMT0744/pull-prospector",
+  "repository": "https://github.com/JOSHMT0744/pull-prospector"
 }

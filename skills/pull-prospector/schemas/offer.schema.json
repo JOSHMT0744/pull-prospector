@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JOSHMT0744/pull-prospector/schemas/offer.schema.json",
+  "title": "pull-prospector offer brief (frontmatter)",
+  "type": "object",
+  "required": ["offer", "product_one_liner", "default_mode", "buyer_role", "champion_role", "hypotheses", "status", "created", "updated"],
+  "additionalProperties": false,
+  "properties": {
+    "offer": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "product_one_liner": { "type": "string", "minLength": 1 },
+    "default_mode": { "enum": ["buyer", "champion"] },
+    "buyer_role": { "type": "string", "minLength": 1 },
+    "champion_role": { "type": "string", "minLength": 1 },
+    "hypotheses": {
+      "type": "array", "minItems": 1, "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "project", "who", "trigger", "proof", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^H[0-9]+$" },
+          "project": { "type": "string", "minLength": 1 },
+          "who": { "type": "string", "minLength": 1 },
+          "trigger": { "type": "string", "minLength": 1 },
+          "proof": { "enum": ["named", "unproven"] },
+          "status": { "enum": ["untested", "live", "retired"] }
+        }
+      }
+    },
+    "hooks": { "type": ["array", "null"], "items": { "type": "string", "minLength": 1 } },
+    "sender": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "role": { "type": ["string", "null"] },
+        "company": { "type": ["string", "null"] },
+        "signoff": { "type": ["string", "null"] },
+        "opt_out_line": { "type": ["string", "null"] }
+      }
+    },
+    "status": { "enum": ["hypothesis", "partly-proven", "proven"] },
+    "created": { "type": "string", "format": "date" },
+    "updated": { "type": "string", "format": "date" }
+  }
+}
