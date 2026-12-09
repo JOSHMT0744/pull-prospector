@@ -1,53 +1,50 @@
 ---
 name: pull-prospector
-description: End-to-end PULL-framework prospecting (Rob Snyder) - define the offer, find buyers or champions who already have the project, score their PULL, and draft outreach plus information packs. Use when someone wants to find ideal customers, build an ICP, research prospects, or write cold outreach, or names PULL / pull-prospector.
+description: PULL-framework prospecting (Rob Snyder). Builds an offer brief, finds people who already have the project the product serves, scores their PULL with cited evidence, writes short outreach that earns a call plus a call guide, and learns from replies and calls. Use for finding customers, ICPs, prospect research, cold outreach, or when PULL is named.
 ---
 
-# pull-prospector (orchestrator)
+# pull-prospector
 
-Runs the full pipeline by calling the stage skills in order. Each stage can also be run on its own.
+Find people who already have the project your product serves. Write to them only to earn a call. Use the
+call to test whether the PULL is real. Learn which hypotheses hold.
 
-**Read first:** `references/pull-primer.md`, `references/guardrails.md`, `references/workspace-and-tools.md`.
+## Stages
 
-## Pipeline
+| Stage | Use when the user… | Load |
+|---|---|---|
+| **offer** | has no offer brief, or wants to define or refine who they sell to | `stages/offer.md`, `references/primer.md`, `references/formats.md` |
+| **find** | wants prospects found, a list qualified, or one person or company researched | `stages/find.md`, `references/rubric.md`, `references/formats.md`, `references/tools.md` |
+| **draft** | wants outreach for researched prospects | `stages/draft.md`, `references/formats.md` |
+| **learn** | has replies or call outcomes, or asks what's working | `stages/learn.md`, `references/formats.md`, `references/tools.md` |
 
-```
-pull-offer  →  pull-find  →  pull-draft  →  (user sends)  →  pull-learn
- offer brief    dossiers       drafts +                        replies → scores,
-                + gate         info packs                      rollups, brief edits
-```
+Always load `references/guardrails.md`. Load only the files for the stage you're running. Read
+`references/primer.md` once if the user is new to PULL or asks about it.
 
-## Steps
+Prerequisites: find needs an offer brief, so run offer first if there isn't one. Draft needs a dossier,
+so run find on that one prospect first if it's missing.
 
-1. **Tool check.** Detect web search, browser/fetch, CRM and email-draft tools as described in
-   `workspace-and-tools.md`. Tell the user in one line what's available. If there's no web access,
-   explain degraded mode before going further.
-2. **Workspace.** Locate or create `pull-workspace/`. List the existing offers and prospects.
-3. **Offer brief.**
-   - No brief exists → run **pull-offer**.
-   - One or more exist → ask which one to use (or whether to make a new one).
-4. **Mode.** Use the brief's `default_mode` (buyer or champion) unless the user overrides it for this run.
-   Confirm it in one line.
-5. **Find.** Run **pull-find**: discovery, a user-supplied list, or both. Defaults: scan 20–30 candidates,
-   deep-research the top 5 (the user can change N).
-6. **Draft.** Run **pull-draft** on every dossier gated `draft` or `nurture`.
-7. **Summarise.** Write `runs/<date>-<offer>.md` (table format in `workspace-and-tools.md`). In chat, give:
-   counts by gate, the top 3 prospects with one line each, and the next step.
-8. **Offer CRM sync** (if a CRM is connected) or the CSV export. Offer email drafts if a mail tool exists.
-   Ask before writing.
-9. **Remind** the user to run **pull-learn** once replies come in. Replies are how the hypothesis gets
-   tested.
+## Full run
 
-## Running a single stage
+If the user asks for the whole thing ("use pull-prospector, our product is ___"):
 
-| User says | Run |
-|---|---|
-| "set up / refine my offer", "who do we sell to" | pull-offer |
-| "find prospects", "qualify this list", "research <person/company>" | pull-find (needs an offer brief) |
-| "write outreach for <prospect>", "draft messages" | pull-draft (needs a dossier; if missing, run pull-find on that one prospect first) |
-| "here are the replies", "how is outreach going", "what's working" | pull-learn |
+1. **Setup.** Detect tools and locate or create the workspace (`references/tools.md`). State in one line
+   what's available. If there's no web search, explain degraded mode before going further.
+2. **offer.** Use the existing brief, ask which one if there are several, or build a new one.
+3. **find.** Discovery, a supplied list, or both.
+4. **Checkpoint.** Show the ranked run table. Let the user drop or promote prospects before
+   any drafting. This is the one place their judgement matters most, so wait for it.
+5. **draft** on the prospects the user kept.
+6. **Close.** Offer CRM sync or CSV export, and mail drafts if a mail tool exists. Remind the user to run
+   learn when replies arrive and after each call.
+
+Don't ask for confirmation anywhere else. Use the brief's defaults (mode, scan size) and say which ones
+you used.
 
 ## Non-negotiables
-- Never send messages (see `guardrails.md`).
-- Never write a draft for a prospect gated `dq`, even if asked. Explain the reason and offer to research
-  further instead.
+- Never send anything. Drafts only.
+- No message for a prospect gated `dq` or marked `do-not-contact`, even if asked. Give the reason and say
+  what evidence would change it.
+- Every `E` score has a dated, working source URL.
+- Never invent a hook, a signal, urgency or a product claim.
+
+PULL is Rob Snyder's framework (The Physics of Startups). This skill is an independent implementation.
