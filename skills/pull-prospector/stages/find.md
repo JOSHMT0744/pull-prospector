@@ -23,15 +23,15 @@ user asks. Skip anyone with `status: do-not-contact`.
   pass the gate until someone is named.
 
 ## 3. Scan (cheap)
-Score **P and U only**, with one line of evidence each, without deep reading. Drop P = A. Rank and take
+Score **project and unavoidable only**, with one line of evidence each, without deep reading. Drop anyone whose project is `absent`. Rank and take
 the top N.
 
 ## 4. Research (top N)
 For each prospect:
 1. Read the primary sources. Record each with URL, published date, `person`/`account` level, and a
    one-line paraphrase. Don't copy passages.
-2. Score P, U, Looking and Lacking strictly by the rubric. If unsure, use `I` and write the reasoning.
-3. Assign the brief hypothesis it matches (`hypothesis: H1`). If it matches none, it's `dq` ("no
+2. Score project, unavoidable, looking and lacking strictly by the rubric. If unsure, use `inferred` and write the reasoning.
+3. Assign the brief hypothesis it matches (`hypothesis: H1`). If it matches none, it's `disqualified` ("no
    matching hypothesis"), but note the project: it may be a new hypothesis.
 4. Write the project in their own words.
 5. Apply the gate and write `gate_reason` in one line.
@@ -39,7 +39,7 @@ For each prospect:
 
 ## 5. Report
 - Write the run file (`references/formats.md`).
-- In chat: counts by gate, one line per `draft`/`nurture` prospect on why, and the two or three most
-  common `dq` reasons. If most candidates fail for the same reason, say plainly that the hypothesis may
+- In chat: counts by gate, one line per `draft` or `nurture` prospect on why, and the two or three most
+  common `disqualified` reasons. If most candidates fail for the same reason, say plainly that the hypothesis may
   be wrong. That's a result, not a failure.
 - In a full run, this is the checkpoint: wait for the user before drafting.

@@ -18,7 +18,11 @@ All notable changes follow [Semantic Versioning](https://semver.org/).
   splits only shown at 10+ sends.
 - Dossier frontmatter is flat and matches the CSV columns. `status` (pipeline) is separate from
   `reply`, `call` and `pull` (outcomes).
-- Gate: `nurture` is now P = E and U ≠ E (was U = I), fixing a clash with learn's "later" update.
+- **Full words instead of codes everywhere:** score fields are `project`, `unavoidable`, `looking`,
+  `lacking` (were `P`, `U`); levels are `evidenced` / `inferred` / `absent` (were E/I/A); lacking tiers are
+  `inconvenient` / `inadequate` / `impossible` (were L1-L3); the gate value `dq` is now `disqualified`.
+- Gate: `nurture` is now project `evidenced` with unavoidable not `evidenced` (was unavoidable `inferred`
+  only), fixing a clash with learn's "later" update.
 - Full run adds one checkpoint, after scoring and before drafting; other confirmations removed.
 
 ### Added

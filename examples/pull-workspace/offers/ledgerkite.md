@@ -53,9 +53,9 @@ updated: 2026-12-09
 ## Alternatives and where they fall short
 | Alternative | Falls short because | Tier |
 |---|---|---|
-| Spreadsheets | Break at volume; no audit trail | L2 |
-| ERP bank reconciliation | Can't match processor payouts to individual transactions | L3 |
-| More headcount | Slow to hire; doesn't fix the audit trail | L1 |
+| Spreadsheets | Break at volume; no audit trail | inadequate |
+| ERP bank reconciliation | Can't match processor payouts to individual transactions | impossible |
+| More headcount | Slow to hire; doesn't fix the audit trail | inconvenient |
 
 ## Firmographic hints (where to look, not who to target)
 UK and EU payments, lending and embedded-finance companies, 30-300 staff.

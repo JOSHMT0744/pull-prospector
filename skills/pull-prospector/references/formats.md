@@ -55,10 +55,10 @@ Frontmatter fields, in this order (this is also the CSV column order):
 | `prospect`, `role`, `company`, `domain` | text (`prospect: unknown` if no person yet) | find |
 | `linkedin`, `email` | public profile URL; published work email only | find |
 | `offer`, `hypothesis`, `mode` | brief slug; `H1`…; `buyer` \| `champion` | find |
-| `P`, `U`, `looking`, `lacking` | `E` \| `I` \| `A` | find, learn |
-| `lacking_tier`, `fit` | `L1` \| `L2` \| `L3`; `yes` \| `no` \| `unclear` (quote yes and no) | find |
-| `gate`, `gate_reason` | `draft` \| `nurture` \| `dq`; one line | find, learn |
-| `buyer`, `buyer_cares` | champion mode: "name, role" or `unknown`; `E` \| `I` \| `A` | find |
+| `project`, `unavoidable`, `looking`, `lacking` | `evidenced` \| `inferred` \| `absent` | find, learn |
+| `lacking_tier`, `fit` | `inconvenient` \| `inadequate` \| `impossible`; `yes` \| `no` \| `unclear` (quote yes and no) | find |
+| `gate`, `gate_reason` | `draft` \| `nurture` \| `disqualified`; one line | find, learn |
+| `buyer`, `buyer_cares` | champion mode: "name, role" or `unknown`; `evidenced` \| `inferred` \| `absent` | find |
 | `champions` | buyer mode: list of "name, role" | find |
 | `status` | `researched` \| `drafted` \| `sent` \| `closed` \| `do-not-contact` | all |
 | `variant` | `hook` \| `project` \| `checkin` (what was, or will be, sent) | draft, learn |
@@ -74,15 +74,15 @@ Body:
 
 ```markdown
 # Jane Doe: VP Finance, Acme Ltd
-**Gate: draft.** P and U evidenced; audit deadline in Q1; fit yes.
+**Gate: draft.** Project and unavoidable evidenced; audit deadline in Q1; fit yes.
 
 ## Scorecard
 | | Level | Evidence |
 |---|---|---|
-| Project | E | Job post names the reconciliation rebuild [1] |
-| Unavoidable | E | First audit as a regulated firm, March [2] |
-| Looking | I | Hiring a systems analyst to "evaluate tooling" (reasoning) |
-| Lacking | I · L2 · fit yes | Ops team still on spreadsheets [3] |
+| Project | evidenced | Job post names the reconciliation rebuild [1] |
+| Unavoidable | evidenced | First audit as a regulated firm, March [2] |
+| Looking | inferred | Hiring a systems analyst to "evaluate tooling" (reasoning) |
+| Lacking | inferred · inadequate · fit yes | Ops team still on spreadsheets [3] |
 
 ## Their project, in their words
 ## Possible champions                (buyer mode)   /   ## Path to buyer   (champion mode)
@@ -92,7 +92,7 @@ Subject: …
 ### LinkedIn DM: <variant>
 ## Call guide
 - **What we think is true:** one line per letter, with its level
-- **Questions for this person:** 2–3, aimed at whatever is I or A
+- **Questions for this person:** 2–3, aimed at whatever is inferred or absent
 - **Disqualify fast if:** …
 - **Objections heard:** (added by learn)
 ## Forward-on note                   (champion mode)
@@ -101,12 +101,12 @@ Subject: …
 1. Title. URL. Published date. person|account. One-line paraphrase.
 ```
 
-For `dq` prospects keep only the frontmatter, the gate line, the scorecard and the sources.
+For `disqualified` prospects keep only the frontmatter, the gate line, the scorecard and the sources.
 
 ## Run file: `runs/<date>-<offer>.md`
 
 A one-line header (offer, mode, scan size, N, tools used), then one table, ranked:
 
-`# | Prospect | Role | Company | Hyp | Mode | P | U | Look | Lack | Fit | Gate | Why / next step | Dossier`
+`# | Prospect | Role | Company | Hypothesis | Mode | Project | Unavoidable | Looking | Lacking | Fit | Gate | Why / next step | Dossier`
 
-End with counts by gate and the top `dq` reasons.
+End with counts by gate and the top `disqualified` reasons.

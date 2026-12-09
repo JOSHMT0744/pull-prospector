@@ -25,7 +25,7 @@ brief     scored     drop/keep        message +                 replies + calls 
 | Stage | What you get |
 |---|---|
 | **offer** | Claude drafts your offer brief from your website, then pushes back until each hypothesis is a real *project* with a real deadline. Includes any true, interesting **hooks** you have. |
-| **find** | Prospects found through **evidence of the project** (job posts, deadlines, announcements), or your own list qualified. Each scored E/I/A per letter with dated sources, and gated `draft`, `nurture` or `dq`. |
+| **find** | Prospects found through **evidence of the project** (job posts, deadlines, announcements), or your own list qualified. Each letter scored evidenced, inferred or absent with dated sources, and gated `draft`, `nurture` or `disqualified`. |
 | **draft** | One email and one LinkedIn DM per prospect, 25–60 words, ending in a light ask for a call. No pitch, no features. Opens with either a hook or the signal you noticed (alternated, so you learn which works). Plus a **call guide**: what we think is true, what to ask, and when to end the call. |
 | **learn** | Logs replies, calls and what you learned on each call, updates scores, and reports the funnel per hypothesis: sent → replied → call booked → PULL confirmed. Suggests brief edits; never applies them. |
 
@@ -33,7 +33,7 @@ brief     scored     drop/keep        message +                 replies + calls 
 the project, checks the path to the buyer, and adds a note they can forward.
 
 See [`examples/pull-workspace`](examples/pull-workspace) for a complete, fictional run: an offer brief,
-a `draft` dossier, a `dq` dossier and a run table.
+a `draft` dossier, a `disqualified` dossier and a run table.
 
 ## What it will never do
 - **Send anything.** It writes drafts. You review and send.

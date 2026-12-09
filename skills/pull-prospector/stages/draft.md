@@ -2,7 +2,7 @@
 
 **Input:** dossiers gated `draft` or `nurture`, and their offer brief. Formats are in
 `references/formats.md`. If the brief has no `sender` details, ask for them once.
-`dq` → no message, even if asked: give the reason and the evidence that would change it.
+`disqualified` → no message, even if asked: give the reason and the evidence that would change it.
 
 ## The split that drives everything
 - **The message has one job: get them to take a call.** Make it interesting, not persuasive.
@@ -47,8 +47,8 @@ actually sent.
 
 ## Call guide (the information pack)
 Generic questions and objections live **once per hypothesis** in the offer brief. In the dossier add only:
-- **What we think is true:** one line per P/U/L/L with its level. This is what the call must confirm or kill.
-- **2–3 questions specific to this person**, aimed at whatever is `I` or `A` (usually Looking and Lacking).
+- **What we think is true:** one line each for project, unavoidable, looking and lacking, with its level. This is what the call must confirm or kill.
+- **2–3 questions specific to this person**, aimed at whatever is `inferred` or `absent` (usually Looking and Lacking).
 - **Disqualify-fast signal:** the answer that would mean no PULL, so you can end the call politely.
 
 Set `status: drafted`.

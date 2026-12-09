@@ -19,7 +19,7 @@ test on the right.
 | Hypotheses (1–3) | Which projects is it for? Phrase each as "We need to ___ by ___." | It's a pain ("reporting is slow"), not a project ("rebuild board reporting before the Series A"). |
 | Unavoidable | What makes each one unavoidable now? | No deadline, mandate or consequence. |
 | Alternatives | What do they use or consider today, including building it, spreadsheets, hiring, or nothing? | "No competitors." |
-| Shortfall | Why do those fall short, and is that inconvenient (L1), inadequate (L2) or impossible (L3)? | No critical reason, or everything is L1. |
+| Shortfall | Why do those fall short, and is that `inconvenient`, `inadequate` or `impossible`? | No critical reason, or everything is inconvenient. |
 | Proof | A real customer or prospect who had this project, and what triggered it? | No name: mark the hypothesis `unproven` and carry on. |
 | Buyer vs champion | Who decides and pays? Who lives with the project day to day? | A job title with no reasoning. |
 | Hooks | Anything true and genuinely interesting about you: a notable backer or customer, a surprising finding, an unusual way you work? | It's a claim you can't stand behind, or a value proposition dressed up as a hook. "None" is a fine answer. |

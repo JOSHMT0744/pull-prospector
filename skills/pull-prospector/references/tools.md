@@ -6,13 +6,13 @@ Check what's actually available and say in one line what you'll use.
 | Capability | If missing |
 |---|---|
 | Web search | **Degraded mode** (below) |
-| Page fetch or browser | Use search snippets only; anything not read directly is at most `I` |
+| Page fetch or browser | Use search snippets only; anything not read directly is at most `inferred` |
 | CRM (HubSpot, Salesforce, Zoho, Pipedrive, Attio, Close, Copper…) | CSV export |
 | Mail tool that can create drafts (Gmail, Outlook…) | Drafts stay in the dossier |
 
-**Degraded mode.** Say at the top: *"No web access here, so nothing can reach Evidenced and no drafts
-will be written."* Still write dossiers for supplied prospects with every score `I` or `A`, plus a
-**Manual research** list per prospect: the specific searches a person should run to check P and U.
+**Degraded mode.** Say at the top: *"No web access here, so nothing can be scored evidenced and no drafts
+will be written."* Still write dossiers for supplied prospects with every score `inferred` or `absent`, plus a
+**Manual research** list per prospect: the specific searches a person should run to check project and unavoidable.
 
 ## Workspace
 Default `./pull-workspace/`. Ask once if the user wants another location.

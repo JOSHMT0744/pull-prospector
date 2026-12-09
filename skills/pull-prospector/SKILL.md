@@ -42,9 +42,9 @@ you used.
 
 ## Non-negotiables
 - Never send anything. Drafts only.
-- No message for a prospect gated `dq` or marked `do-not-contact`, even if asked. Give the reason and say
+- No message for a prospect gated `disqualified` or marked `do-not-contact`, even if asked. Give the reason and say
   what evidence would change it.
-- Every `E` score has a dated, working source URL.
+- Every `evidenced` score has a dated, working source URL.
 - Never invent a hook, a signal, urgency or a product claim.
 
 PULL is Rob Snyder's framework (The Physics of Startups). This skill is an independent implementation.

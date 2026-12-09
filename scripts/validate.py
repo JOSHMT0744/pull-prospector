@@ -87,16 +87,16 @@ def main():
         elif fm.get("hypothesis") and fm["hypothesis"] not in offers[offer]:
             err(path, f"hypothesis {fm['hypothesis']} not in offer '{offer}'")
         sources = section(body, "Sources") or ""
-        if any(fm.get(k) == "E" for k in ("P", "U", "looking", "lacking")) and not re.search(r"https://|\bcall\b|\breply\b", sources):
-            err(path, "has E scores but no sources with a URL, call or reply")
+        if any(fm.get(k) == "evidenced" for k in ("project", "unavoidable", "looking", "lacking")) and not re.search(r"https://|\bcall\b|\breply\b", sources):
+            err(path, "has evidenced scores but no sources with a URL, call or reply")
         if section(body, "Scorecard") is None:
             err(path, "missing ## Scorecard")
         if fm.get("gate") in ("draft", "nurture") and fm.get("status") in ("drafted", "sent", "closed"):
             for h in ("Drafts", "Call guide"):
                 if not section(body, h):
                     err(path, f"status {fm['status']} but ## {h} is empty")
-        if fm.get("gate") == "dq" and section(body, "Drafts"):
-            err(path, "dq prospect has drafts")
+        if fm.get("gate") == "disqualified" and section(body, "Drafts"):
+            err(path, "disqualified prospect has drafts")
 
     if errors:
         print("\n".join(errors))
